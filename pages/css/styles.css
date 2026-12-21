@@ -326,3 +326,32 @@ h1, h2, h3, .title {
     height: 240px;
   }
 }
+
+/* Hash map */
+#hashmap-viz {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100%;
+  padding: 1rem;
+  gap: 12px;
+}
+#hashmap-viz .ct-controls { margin-top: auto; }
+#hashmap-viz .hm-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 .5rem;
+}
+#hashmap-viz :is(th, td) {
+  text-align: center;
+  padding: .55rem;
+  overflow-wrap: anywhere;
+}
+#hashmap-viz :is(th, td):nth-child(2) { width: 3rem; }
+#hashmap-viz td {
+  font: 1rem/1.5 monospace;
+  border-radius: .45rem;
+}
+#hashmap-viz td:first-child { background: #edf5ff; color: #153c68; }
+#hashmap-viz td:last-child { background: #e4f5ef; color: #135745; }

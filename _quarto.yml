@@ -19,6 +19,8 @@ website:
         text: Queue
       - href: pages/list-matrix-sandbox.qmd
         text: List
+      - href: pages/hashmap-sandbox.qmd
+        text: Hash Map
       - href: pages/call-stack-tree-viz.qmd
         text: Recursive Calls
       - href: pages/call-stack-sandbox.qmd
