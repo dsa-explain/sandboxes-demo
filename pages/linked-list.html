@@ -262,7 +262,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="ui-sandbox" class="level2">
 <h2 class="anchored" data-anchor-id="ui-sandbox">UI Sandbox</h2>
 <p>Use the toolbar to add nodes and directed next pointers. Add Node creates an orphan node. Add Edge lets you click the first node, then the next node. Each node can have only one next pointer, so adding <code>A → C</code> replaces an existing <code>A → B</code>. Several nodes may still point at the same next node. Update Edge uses the same two-click rule after you select an edge.</p>
-<div id="e7794d09" class="cell" data-execution_count="1">
+<div id="8b7c534b" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <script type="ojs-define">{"contents": [{"name": "ll_nodes", "value": [{"id": "A", "label": "A"}, {"id": "B", "label": "B"}, {"id": "C", "label": "C"}]}, {"name": "ll_edges", "value": [{"id": "e0", "source": "A", "target": "B", "label": ""}, {"id": "e1", "source": "B", "target": "C", "label": ""}]}]}</script>
 </div>
@@ -400,6 +400,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 </main> <!-- /main -->
+<script>
+(function () {
+  function loadQuestionFormats() {
+    if (window.QuestionFormats || document.querySelector("script[data-qf-loader]")) return;
+    var link = document.querySelector('link[href*="questions.css"]');
+    var src = null;
+    if (link && link.href) {
+      src = link.href.replace(/\/css\/questions\.css([?#].*)?$/, "/js/question-formats.js");
+    }
+    if (!src) {
+      src = document.querySelector("script[src*='question-formats.js']");
+      if (src) return;
+      src = /\/pages\//.test(location.pathname) ? "js/question-formats.js" : "pages/js/question-formats.js";
+    }
+    var script = document.createElement("script");
+    script.src = src;
+    script.dataset.qfLoader = "true";
+    document.body.appendChild(script);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadQuestionFormats);
+  } else {
+    loadQuestionFormats();
+  }
+})();
+</script>
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7IExpbmtlZExpc3RFbmdpbmUgfSBmcm9tIFwiLi9qcy9saW5rZWQtbGlzdC1lbmdpbmUuanNcIjtcbmltcG9ydCB7IG1vdW50TGlua2VkTGlzdFZpZXcgfSBmcm9tIFwiLi9qcy9saW5rZWQtbGlzdC12aWV3LmpzXCI7XG5cbmxpbmtlZExpc3REYXRhID0gKHtcbiAgbm9kZXM6IGxsX25vZGVzLFxuICBlZGdlczogbGxfZWRnZXMsXG59KTtcblxubGlua2VkTGlzdEVuZ2luZSA9IG5ldyBMaW5rZWRMaXN0RW5naW5lKGxpbmtlZExpc3REYXRhKTtcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImxpbmtlZExpc3RWaWV3ID0gbW91bnRMaW5rZWRMaXN0VmlldyhcbiAgbGlua2VkTGlzdEVuZ2luZSxcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiNzYW5kYm94LWxpbmtlZC1saXN0XCIpLFxuICB7XG4gICAgd2lkdGg6IDc2MCxcbiAgICBoZWlnaHQ6IDQ2MCxcbiAgfVxuKTtcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7IFB5dGhvbkVkaXRvcklucHV0IH0gZnJvbSBcIi4vanMvdXRpbHMvcHl0aG9uLWVkaXRvci1pbnB1dC5qc1wiO1xuaW1wb3J0IHsgbW91bnRMaW5rZWRMaXN0Q29kZVZpeiwgbGlua2VkTGlzdFN0YXJ0ZXJDb2RlIH0gZnJvbSBcIi4vanMvbGlua2VkLWxpc3QtY29kZS12aXouanNcIjtcblxubGlua2VkTGlzdENvZGVFZGl0b3IgPSBQeXRob25FZGl0b3JJbnB1dC5tb3VudFBsYXlhYmxlKFxuICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiI2xpbmtlZC1saXN0LWNvZGUtZWRpdG9yXCIpLFxuICB7XG4gICAgaGVhZGluZzogXCJQeXRob25cIixcbiAgICBkZWZhdWx0Q29kZTogbGlua2VkTGlzdFN0YXJ0ZXJDb2RlLFxuICB9XG4pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJsaW5rZWRMaXN0Q29kZVZpeiA9IG1vdW50TGlua2VkTGlzdENvZGVWaXooXG4gIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIjbGlua2VkLWxpc3QtY29kZS12aXpcIiksXG4gIHtcbiAgICBlZGl0b3I6IGxpbmtlZExpc3RDb2RlRWRpdG9yLFxuICAgIHdpZHRoOiA1MjAsXG4gICAgaGVpZ2h0OiA0MjAsXG4gIH1cbilcbiJ9XX0=
 </script>

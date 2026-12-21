@@ -303,6 +303,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 </main> <!-- /main -->
+<script>
+(function () {
+  function loadQuestionFormats() {
+    if (window.QuestionFormats || document.querySelector("script[data-qf-loader]")) return;
+    var link = document.querySelector('link[href*="questions.css"]');
+    var src = null;
+    if (link && link.href) {
+      src = link.href.replace(/\/css\/questions\.css([?#].*)?$/, "/js/question-formats.js");
+    }
+    if (!src) {
+      src = document.querySelector("script[src*='question-formats.js']");
+      if (src) return;
+      src = /\/pages\//.test(location.pathname) ? "js/question-formats.js" : "pages/js/question-formats.js";
+    }
+    var script = document.createElement("script");
+    script.src = src;
+    script.dataset.qfLoader = "true";
+    document.body.appendChild(script);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadQuestionFormats);
+  } else {
+    loadQuestionFormats();
+  }
+})();
+</script>
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7IFB5dGhvbkVkaXRvcklucHV0IH0gZnJvbSBcIi4vanMvdXRpbHMvcHl0aG9uLWVkaXRvci1pbnB1dC5qc1wiO1xuaW1wb3J0IHsgbW91bnRTdGFja1Zpeiwgc3RhY2tTdGFydGVyQ29kZSB9IGZyb20gXCIuL2pzL3N0YWNrLXZpei5qc1wiO1xuXG5zdGFja0VkaXRvciA9IFB5dGhvbkVkaXRvcklucHV0Lm1vdW50UGxheWFibGUoXG4gIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIjc3RhY2stZWRpdG9yXCIpLFxuICB7XG4gICAgaGVhZGluZzogXCJQeXRob25cIixcbiAgICBkZWZhdWx0Q29kZTogc3RhY2tTdGFydGVyQ29kZSxcbiAgfVxuKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoic3RhY2tWaXogPSBtb3VudFN0YWNrVml6KGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIjc3RhY2stdml6XCIpLCB7XG4gIGVkaXRvcjogc3RhY2tFZGl0b3IsXG59KVxuIn1dfQ==
 </script>

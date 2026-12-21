@@ -249,7 +249,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Use the toolbar to add nodes and edges, select a node or edge by clicking it, then update or delete the current selection. There is no python code editor only a UI.</p>
-<div id="4157c293" class="cell" data-execution_count="1">
+<div id="d2195cfb" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <script type="ojs-define">{"contents": [{"name": "sb_nodes", "value": [{"id": "A", "label": "A"}, {"id": "B", "label": "B"}, {"id": "C", "label": "C"}]}, {"name": "sb_edges", "value": [{"id": "e0", "source": "A", "target": "B", "label": ""}, {"id": "e1", "source": "B", "target": "C", "label": ""}]}]}</script>
 </div>
@@ -405,6 +405,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 </main> <!-- /main -->
+<script>
+(function () {
+  function loadQuestionFormats() {
+    if (window.QuestionFormats || document.querySelector("script[data-qf-loader]")) return;
+    var link = document.querySelector('link[href*="questions.css"]');
+    var src = null;
+    if (link && link.href) {
+      src = link.href.replace(/\/css\/questions\.css([?#].*)?$/, "/js/question-formats.js");
+    }
+    if (!src) {
+      src = document.querySelector("script[src*='question-formats.js']");
+      if (src) return;
+      src = /\/pages\//.test(location.pathname) ? "js/question-formats.js" : "pages/js/question-formats.js";
+    }
+    var script = document.createElement("script");
+    script.src = src;
+    script.dataset.qfLoader = "true";
+    document.body.appendChild(script);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadQuestionFormats);
+  } else {
+    loadQuestionFormats();
+  }
+})();
+</script>
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7IEdyYXBoRW5naW5lIH0gZnJvbSBcIi4vanMvZ3JhcGgtZW5naW5lLmpzXCI7XG5pbXBvcnQgeyBtb3VudEdyYXBoVmlldyB9IGZyb20gXCIuL2pzL2dyYXBoLXZpZXcuanNcIjtcblxuc2FuZGJveERhdGEgPSAoe1xuICBub2Rlczogc2Jfbm9kZXMsXG4gIGVkZ2VzOiBzYl9lZGdlcyxcbn0pO1xuXG5zYW5kYm94RW5naW5lID0gbmV3IEdyYXBoRW5naW5lKHNhbmRib3hEYXRhLCB7IGRpcmVjdGVkOiBmYWxzZSB9KTtcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNhbmRib3hWaWV3ID0gbW91bnRHcmFwaFZpZXcoc2FuZGJveEVuZ2luZSwgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiNzYW5kYm94LWdyYXBoXCIpLCB7XG4gIHdpZHRoOiA3NjAsXG4gIGhlaWdodDogNDYwLFxufSk7XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJpbXBvcnQgeyBQeXRob25FZGl0b3JJbnB1dCB9IGZyb20gXCIuL2pzL3V0aWxzL3B5dGhvbi1lZGl0b3ItaW5wdXQuanNcIjtcbmltcG9ydCB7IG1vdW50R3JhcGhDb2RlVml6LCBncmFwaFN0YXJ0ZXJDb2RlIH0gZnJvbSBcIi4vanMvZ3JhcGgtY29kZS12aXouanNcIjtcblxuZ3JhcGhDb2RlRWRpdG9yID0gUHl0aG9uRWRpdG9ySW5wdXQubW91bnRQbGF5YWJsZShcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiNncmFwaC1jb2RlLWVkaXRvclwiKSxcbiAge1xuICAgIGhlYWRpbmc6IFwiUHl0aG9uXCIsXG4gICAgZGVmYXVsdENvZGU6IGdyYXBoU3RhcnRlckNvZGUsXG4gIH1cbilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImdyYXBoQ29kZVZpeiA9IG1vdW50R3JhcGhDb2RlVml6KGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIjZ3JhcGgtY29kZS12aXpcIiksIHtcbiAgZWRpdG9yOiBncmFwaENvZGVFZGl0b3IsXG4gIGRpcmVjdGVkSW5wdXQ6IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIjZ3JhcGgtY29kZS1kaXJlY3RlZFwiKSxcbiAgd2VpZ2h0ZWRJbnB1dDogZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiNncmFwaC1jb2RlLXdlaWdodGVkXCIpLFxuICB3aWR0aDogNTIwLFxuICBoZWlnaHQ6IDQyMCxcbn0pXG4ifV19
 </script>

@@ -298,7 +298,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="sample-exercise-factorial" class="level3">
 <h3 class="anchored" data-anchor-id="sample-exercise-factorial">Sample Exercise: Factorial</h3>
-<div id="568d5b39" class="cell" data-execution_count="1">
+<div id="57dee2b4" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Given code</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recursive_function(n):</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">==</span> <span class="dv">0</span>:</span>
@@ -310,7 +310,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="sample-exercise-fibonacci-sequence" class="level3">
 <h3 class="anchored" data-anchor-id="sample-exercise-fibonacci-sequence">Sample Exercise: Fibonacci Sequence</h3>
-<div id="4031ffe9" class="cell" data-execution_count="2">
+<div id="a7fae5e4" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Given code</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recursive_function(n):</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;=</span> <span class="dv">1</span>:</span>
@@ -322,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="sample-exercise-tribonacci-3-calls" class="level3">
 <h3 class="anchored" data-anchor-id="sample-exercise-tribonacci-3-calls">Sample Exercise: Tribonacci (3 calls)</h3>
-<div id="91bde3e4" class="cell" data-execution_count="3">
+<div id="4d37be87" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Given code</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recursive_function(n):</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Base cases to stop the recursion</span></span>
@@ -340,7 +340,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="sample-exercise-greatest-common-divisor-multiple-parameters" class="level3">
 <h3 class="anchored" data-anchor-id="sample-exercise-greatest-common-divisor-multiple-parameters">Sample Exercise: Greatest Common Divisor (Multiple Parameters)</h3>
-<div id="dbe0bc38" class="cell" data-execution_count="4">
+<div id="8ae20df1" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recursive_function(a, b):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Base case: if b is 0, the gcd is a</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> b <span class="op">==</span> <span class="dv">0</span>:</span>
@@ -358,6 +358,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 </main> <!-- /main -->
+<script>
+(function () {
+  function loadQuestionFormats() {
+    if (window.QuestionFormats || document.querySelector("script[data-qf-loader]")) return;
+    var link = document.querySelector('link[href*="questions.css"]');
+    var src = null;
+    if (link && link.href) {
+      src = link.href.replace(/\/css\/questions\.css([?#].*)?$/, "/js/question-formats.js");
+    }
+    if (!src) {
+      src = document.querySelector("script[src*='question-formats.js']");
+      if (src) return;
+      src = /\/pages\//.test(location.pathname) ? "js/question-formats.js" : "pages/js/question-formats.js";
+    }
+    var script = document.createElement("script");
+    script.src = src;
+    script.dataset.qfLoader = "true";
+    document.body.appendChild(script);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadQuestionFormats);
+  } else {
+    loadQuestionFormats();
+  }
+})();
+</script>
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7IFB5dGhvbkVkaXRvcklucHV0IH0gZnJvbSBcIi4vanMvdXRpbHMvcHl0aG9uLWVkaXRvci1pbnB1dC5qc1wiO1xuaW1wb3J0IHsgbW91bnRDYWxsU3RhY2tUcmVlVml6LCBjYWxsVHJlZVN0YXJ0ZXJDb2RlIH0gZnJvbSBcIi4vanMvY2FsbC1zdGFjay10cmVlLXZpei5qc1wiO1xuXG50cmVlRWRpdG9yID0gUHl0aG9uRWRpdG9ySW5wdXQubW91bnRQbGF5YWJsZShcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiN0cmVlLWVkaXRvclwiKSxcbiAge1xuICAgIGhlYWRpbmc6IFwiUHl0aG9uXCIsXG4gICAgZGVmYXVsdENvZGU6IGNhbGxUcmVlU3RhcnRlckNvZGUsXG4gIH1cbilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRyZWVWaXogPSBtb3VudENhbGxTdGFja1RyZWVWaXooZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiN0cmVlLXZpelwiKSwge1xuICBlZGl0b3I6IHRyZWVFZGl0b3IsXG59KVxuIn1dfQ==
 </script>
