@@ -1,0 +1,124 @@
+---
+title: "Linked List"
+subtitle: "Lower level implementation of a linked list"
+---
+
+## Sandbox
+
+A linked list is a data structure similar to an array. But instead of being able to jump to any specified index, to reach a certain index you need to traverse the entire linked list. At a single time you can be at a single node. 
+
+[A] -> [B] -> [C] -> [D]
+
+We only have the starting [A], and at [A] we know the next node is [B]. To reach D, we need to traverse the entire linked list, through [B] and [C], to reach [D].
+
+## Traversal
+
+For a simple linked list you can only go in one direction. You are at a current node, and you know the next node.
+
+We can extend this to a doubly linked list by also storing the previous node. We start with the simplest implementation first.
+
+## UI Sandbox
+
+Use the toolbar to add nodes and directed next pointers. Add Node creates an
+orphan node. Add Edge lets you click the first node, then the next node. Each
+node can have only one next pointer, so adding `A → C` replaces an existing
+`A → B`. Several nodes may still point at the same next node. Update Edge uses
+the same two-click rule after you select an edge.
+
+```{python}
+#| echo: false
+initial_nodes = [
+    {"id": "A", "label": "A"},
+    {"id": "B", "label": "B"},
+    {"id": "C", "label": "C"},
+]
+initial_edges = [
+    {"id": "e0", "source": "A", "target": "B", "label": ""},
+    {"id": "e1", "source": "B", "target": "C", "label": ""},
+]
+
+ojs_define(ll_nodes = initial_nodes, ll_edges = initial_edges)
+```
+
+::: {.panel}
+<div id="sandbox-linked-list"></div>
+:::
+
+```{ojs}
+//| echo: false
+import { LinkedListEngine } from "./js/linked-list-engine.js";
+import { mountLinkedListView } from "./js/linked-list-view.js";
+
+linkedListData = ({
+  nodes: ll_nodes,
+  edges: ll_edges,
+});
+
+linkedListEngine = new LinkedListEngine(linkedListData);
+```
+
+```{ojs}
+//| echo: false
+linkedListView = mountLinkedListView(
+  linkedListEngine,
+  document.querySelector("#sandbox-linked-list"),
+  {
+    width: 760,
+    height: 460,
+  }
+);
+```
+
+## Code Sandbox
+
+he viz follows the list starting at `head`. Use `curr` for the current node: that node is highlighted, and `curr.next` is highlighted as well.
+
+::::: {.qf-hint}
+We can make a simple class which will store these things together:
+
+:::: {.qf-hidden}
+```python
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+```
+::::
+:::::
+
+```{=html}
+<div class="panel-grid panel-grid--graph-code">
+  <div class="panel">
+    <div id="linked-list-code-editor"></div>
+  </div>
+  <div class="panel">
+    <div id="linked-list-code-viz"></div>
+  </div>
+</div>
+```
+
+```{ojs}
+//| echo: false
+import { PythonEditorInput } from "./js/utils/python-editor-input.js";
+import { mountLinkedListCodeViz, linkedListStarterCode } from "./js/linked-list-code-viz.js";
+
+linkedListCodeEditor = PythonEditorInput.mountPlayable(
+  document.querySelector("#linked-list-code-editor"),
+  {
+    heading: "Python",
+    defaultCode: linkedListStarterCode,
+  }
+)
+```
+
+```{ojs}
+//| echo: false
+linkedListCodeViz = mountLinkedListCodeViz(
+  document.querySelector("#linked-list-code-viz"),
+  {
+    editor: linkedListCodeEditor,
+    width: 520,
+    height: 420,
+  }
+)
+```

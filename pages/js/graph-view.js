@@ -6,13 +6,15 @@
 
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
 
+let graphViewSeq = 0;
+
 /**
  * Custom in-page prompt (replaces window.prompt).
  * Resolves with the trimmed string on submit, or null on cancel.
  * @param {{title: string, message?: string, defaultValue?: string, placeholder?: string, submitLabel?: string}} opts
  * @returns {Promise<string|null>}
  */
-function openPromptModal({
+export function openPromptModal({
   title,
   message = "",
   defaultValue = "",
@@ -355,11 +357,12 @@ export function mountGraphView(engine, container, options = {}) {
     .attr("viewBox", `0 0 ${width} ${height}`)
     .attr("class", "gv-svg");
 
-  // arrow marker for directed graphs
+  // arrow marker for directed graphs (unique id so two views can share a page)
+  const markerId = `gv-arrow-${++graphViewSeq}`;
   svg
     .append("defs")
     .append("marker")
-    .attr("id", "gv-arrow")
+    .attr("id", markerId)
     .attr("viewBox", "0 -5 10 10")
     .attr("refX", 22)
     .attr("refY", 0)
@@ -481,21 +484,19 @@ export function mountGraphView(engine, container, options = {}) {
         else if (neighbourEdgeIds.has(d.id)) cls += " gv-neighbour-edge";
         return cls;
       })
-      .attr("marker-end", engine.directed ? "url(#gv-arrow)" : null)
+      .attr("marker-end", engine.directed ? `url(#${markerId})` : null)
       .on("click", (event, d) => {
         event.stopPropagation();
         if (addEdgeMode) return;
         engine.select("edge", d.id);
       });
     merged.select("text").text((d) => {
+      const hasWeight = d.weight !== undefined && d.weight !== null;
+      const showWeight = hasWeight && (engine.showWeights || d.weight !== 1);
       if (d.label && d.label !== "") {
-        return d.weight !== undefined && d.weight !== null && d.weight !== 1
-          ? `${d.label} (${d.weight})`
-          : d.label;
+        return showWeight ? `${d.label} (${d.weight})` : d.label;
       }
-      return d.weight !== undefined && d.weight !== null && d.weight !== 1
-        ? String(d.weight)
-        : "";
+      return showWeight ? String(d.weight) : "";
     });
   }
 

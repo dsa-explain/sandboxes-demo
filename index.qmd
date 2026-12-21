@@ -9,3 +9,6 @@ subtitle: "Code Editor + visualizations for data structures"
 - **[Recursive Calls](pages/call-stack-tree-viz.qmd)** -- tree like visualisation of recursive calls.
 - **[Recursive Call Stack](pages/call-stack-sandbox.qmd)** -- stack like visualisation of recursive calls. (is it useful?)
 - **[Graph Sandbox](pages/graph-sandbox.qmd)** -- all kinds of graphs
+- **[Linked List](pages/linked-list.qmd)** -- directed linked list with UI operations
+- **[Tree](pages/tree-sandbox.qmd)** -- tree with left and right children
+- **[Question Formats](pages/question-formats.qmd)** -- shorthand for interactive lecture questions
