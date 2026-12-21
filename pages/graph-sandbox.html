@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -78,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-d4a5690cddeee633745aa7e016867a39.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4b9f3162187de99b55ca326006c014f6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -122,6 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../pages/css/call-stack-tree.css">
 <link rel="stylesheet" href="../pages/css/stack-ds.css">
 <link rel="stylesheet" href="../pages/css/list-ds.css">
+<link rel="stylesheet" href="../pages/css/questions.css">
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -200,6 +201,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Graph Sandbox</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/linked-list.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linked List</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/tree-sandbox.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tree</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/question-formats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Question Formats</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -230,7 +249,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Use the toolbar to add nodes and edges, select a node or edge by clicking it, then update or delete the current selection. There is no python code editor only a UI.</p>
-<div id="1be66e05" class="cell" data-execution_count="1">
+<div id="4157c293" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <script type="ojs-define">{"contents": [{"name": "sb_nodes", "value": [{"id": "A", "label": "A"}, {"id": "B", "label": "B"}, {"id": "C", "label": "C"}]}, {"name": "sb_edges", "value": [{"id": "e0", "source": "A", "target": "B", "label": ""}, {"id": "e1", "source": "B", "target": "C", "label": ""}]}]}</script>
 </div>
@@ -290,12 +309,104 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<section id="graph-and-code-sandbox" class="level2">
+<h2 class="anchored" data-anchor-id="graph-and-code-sandbox">Graph and Code Sandbox</h2>
+<p>Use <strong>Directed</strong> to draw arrows, and <strong>Weighted</strong> to store and show edge weights. You can also pass those flags yourself, for example <code>G = Graph(directed=True, weighted=True)</code>.</p>
+<div class="qf-hint">
+<p>The underlying graph data structure is a list of nodes and edges.</p>
+<div class="qf-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Graph:</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, directed<span class="op">=</span><span class="va">False</span>, weighted<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.directed <span class="op">=</span> directed</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.weighted <span class="op">=</span> weighted</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.nodes <span class="op">=</span> []</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.edges <span class="op">=</span> []</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> add_node(<span class="va">self</span>, node):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> node <span class="kw">not</span> <span class="kw">in</span> <span class="va">self</span>.nodes:</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.nodes.append(node)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> add_edge(<span class="va">self</span>, source, target, weight<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.add_node(source)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.add_node(target)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.weighted:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.edges.append((source, target, weight))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.edges.append((source, target))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="gcv-options">
+  <label>
+    <input type="checkbox" id="graph-code-directed">
+    Directed
+  </label>
+  <label>
+    <input type="checkbox" id="graph-code-weighted" checked="">
+    Weighted
+  </label>
+</div>
+<div class="panel-grid panel-grid--graph-code">
+  <div class="panel">
+    <div id="graph-code-editor"></div>
+  </div>
+  <div class="panel">
+    <div id="graph-code-viz"></div>
+  </div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="106" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 105;"><span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { PythonEditorInput } <span class="im">from</span> <span class="st">"./js/utils/python-editor-input.js"</span><span class="op">;</span></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { mountGraphCodeViz<span class="op">,</span> graphStarterCode } <span class="im">from</span> <span class="st">"./js/graph-code-viz.js"</span><span class="op">;</span></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>graphCodeEditor <span class="op">=</span> PythonEditorInput<span class="op">.</span><span class="fu">mountPlayable</span>(</span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>  <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#graph-code-editor"</span>)<span class="op">,</span></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>  {</span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>    <span class="dt">heading</span><span class="op">:</span> <span class="st">"Python"</span><span class="op">,</span></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>    <span class="dt">defaultCode</span><span class="op">:</span> graphStarterCode<span class="op">,</span></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="119" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 118;"><span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>graphCodeViz <span class="op">=</span> <span class="fu">mountGraphCodeViz</span>(<span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#graph-code-viz"</span>)<span class="op">,</span> {</span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>  <span class="dt">editor</span><span class="op">:</span> graphCodeEditor<span class="op">,</span></span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a>  <span class="dt">directedInput</span><span class="op">:</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#graph-code-directed"</span>)<span class="op">,</span></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>  <span class="dt">weightedInput</span><span class="op">:</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"#graph-code-weighted"</span>)<span class="op">,</span></span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">520</span><span class="op">,</span></span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>  <span class="dt">height</span><span class="op">:</span> <span class="dv">420</span><span class="op">,</span></span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7IEdyYXBoRW5naW5lIH0gZnJvbSBcIi4vanMvZ3JhcGgtZW5naW5lLmpzXCI7XG5pbXBvcnQgeyBtb3VudEdyYXBoVmlldyB9IGZyb20gXCIuL2pzL2dyYXBoLXZpZXcuanNcIjtcblxuc2FuZGJveERhdGEgPSAoe1xuICBub2Rlczogc2Jfbm9kZXMsXG4gIGVkZ2VzOiBzYl9lZGdlcyxcbn0pO1xuXG5zYW5kYm94RW5naW5lID0gbmV3IEdyYXBoRW5naW5lKHNhbmRib3hEYXRhLCB7IGRpcmVjdGVkOiBmYWxzZSB9KTtcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNhbmRib3hWaWV3ID0gbW91bnRHcmFwaFZpZXcoc2FuZGJveEVuZ2luZSwgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiNzYW5kYm94LWdyYXBoXCIpLCB7XG4gIHdpZHRoOiA3NjAsXG4gIGhlaWdodDogNDYwLFxufSk7XG4ifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7IEdyYXBoRW5naW5lIH0gZnJvbSBcIi4vanMvZ3JhcGgtZW5naW5lLmpzXCI7XG5pbXBvcnQgeyBtb3VudEdyYXBoVmlldyB9IGZyb20gXCIuL2pzL2dyYXBoLXZpZXcuanNcIjtcblxuc2FuZGJveERhdGEgPSAoe1xuICBub2Rlczogc2Jfbm9kZXMsXG4gIGVkZ2VzOiBzYl9lZGdlcyxcbn0pO1xuXG5zYW5kYm94RW5naW5lID0gbmV3IEdyYXBoRW5naW5lKHNhbmRib3hEYXRhLCB7IGRpcmVjdGVkOiBmYWxzZSB9KTtcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNhbmRib3hWaWV3ID0gbW91bnRHcmFwaFZpZXcoc2FuZGJveEVuZ2luZSwgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiNzYW5kYm94LWdyYXBoXCIpLCB7XG4gIHdpZHRoOiA3NjAsXG4gIGhlaWdodDogNDYwLFxufSk7XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJpbXBvcnQgeyBQeXRob25FZGl0b3JJbnB1dCB9IGZyb20gXCIuL2pzL3V0aWxzL3B5dGhvbi1lZGl0b3ItaW5wdXQuanNcIjtcbmltcG9ydCB7IG1vdW50R3JhcGhDb2RlVml6LCBncmFwaFN0YXJ0ZXJDb2RlIH0gZnJvbSBcIi4vanMvZ3JhcGgtY29kZS12aXouanNcIjtcblxuZ3JhcGhDb2RlRWRpdG9yID0gUHl0aG9uRWRpdG9ySW5wdXQubW91bnRQbGF5YWJsZShcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiNncmFwaC1jb2RlLWVkaXRvclwiKSxcbiAge1xuICAgIGhlYWRpbmc6IFwiUHl0aG9uXCIsXG4gICAgZGVmYXVsdENvZGU6IGdyYXBoU3RhcnRlckNvZGUsXG4gIH1cbilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImdyYXBoQ29kZVZpeiA9IG1vdW50R3JhcGhDb2RlVml6KGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIjZ3JhcGgtY29kZS12aXpcIiksIHtcbiAgZWRpdG9yOiBncmFwaENvZGVFZGl0b3IsXG4gIGRpcmVjdGVkSW5wdXQ6IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIjZ3JhcGgtY29kZS1kaXJlY3RlZFwiKSxcbiAgd2VpZ2h0ZWRJbnB1dDogZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIiNncmFwaC1jb2RlLXdlaWdodGVkXCIpLFxuICB3aWR0aDogNTIwLFxuICBoZWlnaHQ6IDQyMCxcbn0pXG4ifV19
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }

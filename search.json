@@ -1,22 +1,72 @@
 [
   {
-    "objectID": "pages/stack-sandbox.html",
-    "href": "pages/stack-sandbox.html",
-    "title": "Stack",
+    "objectID": "pages/tree-sandbox.html",
+    "href": "pages/tree-sandbox.html",
+    "title": "Tree",
     "section": "",
-    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountStackViz, stackStarterCode } from \"./js/stack-viz.js\";\n\nstackEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#stack-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: stackStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nstackViz = mountStackViz(document.querySelector(\"#stack-viz\"), {\n  editor: stackEditor,\n})",
+    "text": "A tree is a data structure where each node can have a left child and a right child. You start at the root. To reach a node, you follow left and right pointers from the root.\n      [A]\n     /   \\\n  [B]     [C]\n  /\n[D]\nWe only have the starting [A], and at [A] we know the left child is [B] and the right child is [C]. To reach D, we go from [A] to [B], then from [B] to its left child [D].",
     "crumbs": [
-      "Stack"
+      "Tree"
     ]
   },
   {
-    "objectID": "pages/stack-sandbox.html#sandbox",
-    "href": "pages/stack-sandbox.html#sandbox",
-    "title": "Stack",
+    "objectID": "pages/tree-sandbox.html#sandbox",
+    "href": "pages/tree-sandbox.html#sandbox",
+    "title": "Tree",
     "section": "",
-    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountStackViz, stackStarterCode } from \"./js/stack-viz.js\";\n\nstackEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#stack-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: stackStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nstackViz = mountStackViz(document.querySelector(\"#stack-viz\"), {\n  editor: stackEditor,\n})",
+    "text": "A tree is a data structure where each node can have a left child and a right child. You start at the root. To reach a node, you follow left and right pointers from the root.\n      [A]\n     /   \\\n  [B]     [C]\n  /\n[D]\nWe only have the starting [A], and at [A] we know the left child is [B] and the right child is [C]. To reach D, we go from [A] to [B], then from [B] to its left child [D].",
     "crumbs": [
-      "Stack"
+      "Tree"
+    ]
+  },
+  {
+    "objectID": "pages/tree-sandbox.html#traversal",
+    "href": "pages/tree-sandbox.html#traversal",
+    "title": "Tree",
+    "section": "Traversal",
+    "text": "Traversal\nAt a current node you know the left child and the right child. Either child can be None. From the root you can walk down the tree by moving to the left or the right.",
+    "crumbs": [
+      "Tree"
+    ]
+  },
+  {
+    "objectID": "pages/tree-sandbox.html#ui-sandbox",
+    "href": "pages/tree-sandbox.html#ui-sandbox",
+    "title": "Tree",
+    "section": "UI Sandbox",
+    "text": "UI Sandbox\nUse the toolbar to add nodes and left or right child pointers. Add Node creates an orphan node. Add Left lets you click the parent, then the left child. Add Right does the same for the right child. Each node can have only one left child and one right child, so adding a new left child replaces the old one. A node can have only one parent. Update Edge uses the same two-click rule after you select an edge.\n\n\n\n\n\n\n\n\n\n\n\nimport { TreeEngine } from \"./js/tree-engine.js\";\nimport { mountTreeView } from \"./js/tree-view.js\";\n\ntreeData = ({\n  nodes: tr_nodes,\n  edges: tr_edges,\n});\n\ntreeEngine = new TreeEngine(treeData);\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntreeView = mountTreeView(\n  treeEngine,\n  document.querySelector(\"#sandbox-tree\"),\n  {\n    width: 760,\n    height: 460,\n  }\n);",
+    "crumbs": [
+      "Tree"
+    ]
+  },
+  {
+    "objectID": "pages/tree-sandbox.html#code-sandbox",
+    "href": "pages/tree-sandbox.html#code-sandbox",
+    "title": "Tree",
+    "section": "Code Sandbox",
+    "text": "Code Sandbox\nThe viz follows the tree starting at root. Use curr for the current node: that node is highlighted, and curr.left and curr.right are highlighted as well.\n\nWe can make a simple class which will store these things together:\n\nclass Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\n\n\n  \n    \n  \n  \n    \n  \n\n\nimport { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountTreeCodeViz, treeStarterCode } from \"./js/tree-code-viz.js\";\n\ntreeCodeEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#tree-code-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: treeStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntreeCodeViz = mountTreeCodeViz(\n  document.querySelector(\"#tree-code-viz\"),\n  {\n    editor: treeCodeEditor,\n    width: 520,\n    height: 420,\n  }\n)",
+    "crumbs": [
+      "Tree"
+    ]
+  },
+  {
+    "objectID": "pages/queue-sandbox.html",
+    "href": "pages/queue-sandbox.html",
+    "title": "Queue",
+    "section": "",
+    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountQueueViz, queueStarterCode } from \"./js/queue-viz.js\";\n\nqueueEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#queue-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: queueStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nqueueViz = mountQueueViz(document.querySelector(\"#queue-viz\"), {\n  editor: queueEditor,\n})",
+    "crumbs": [
+      "Queue"
+    ]
+  },
+  {
+    "objectID": "pages/queue-sandbox.html#sandbox",
+    "href": "pages/queue-sandbox.html#sandbox",
+    "title": "Queue",
+    "section": "",
+    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountQueueViz, queueStarterCode } from \"./js/queue-viz.js\";\n\nqueueEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#queue-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: queueStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nqueueViz = mountQueueViz(document.querySelector(\"#queue-viz\"), {\n  editor: queueEditor,\n})",
+    "crumbs": [
+      "Queue"
     ]
   },
   {
@@ -40,23 +90,23 @@
     ]
   },
   {
-    "objectID": "pages/call-stack-tree-viz.html",
-    "href": "pages/call-stack-tree-viz.html",
-    "title": "Call Tree",
+    "objectID": "pages/graph-sandbox.html",
+    "href": "pages/graph-sandbox.html",
+    "title": "Sandbox",
     "section": "",
-    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountCallStackTreeViz, callTreeStarterCode } from \"./js/call-stack-tree-viz.js\";\n\ntreeEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#tree-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: callTreeStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntreeViz = mountCallStackTreeViz(document.querySelector(\"#tree-viz\"), {\n  editor: treeEditor,\n})\n\n\n\n\n\n\n\nSample Exercise: Factorial\n\n# Given code\ndef recursive_function(n):\n    if n == 0:\n        return 1\n    return n * recursive_function(n-1)\n\nprint(recursive_function(5))\n\n\n\nSample Exercise: Fibonacci Sequence\n\n# Given code\ndef recursive_function(n):\n    if n &lt;= 1:\n        return n\n    return recursive_function(n-1) + recursive_function(n-2)\n\nprint(recursive_function(5))\n\n\n\nSample Exercise: Tribonacci (3 calls)\n\n# Given code\ndef recursive_function(n):\n    # Base cases to stop the recursion\n    if n == 0:\n        return 0\n    if n == 1 or n == 2:\n        return 1\n    \n    # Three recursive calls inside a single function\n    return recursive_function(n - 1) + recursive_function(n - 2) + recursive_function(n - 3)\n\n# Example usage:\nprint(recursive_function(6))  # Output: 13 (0, 1, 1, 2, 4, 7, 13...)\n\n\n\nSample Exercise: Greatest Common Divisor (Multiple Parameters)\n\ndef recursive_function(a, b):\n  # Base case: if b is 0, the gcd is a\n  if b == 0:\n    return a\n  # Recursive case: call gcd with b and the remainder of a / b\n  else:\n    return recursive_function(b, a % b)\n\n\n# Example usage:\nprint(recursive_function(48, 18))  # Output: 6",
+    "text": "Use the toolbar to add nodes and edges, select a node or edge by clicking it, then update or delete the current selection. There is no python code editor only a UI.\nimport { GraphEngine } from \"./js/graph-engine.js\";\nimport { mountGraphView } from \"./js/graph-view.js\";\n\nsandboxData = ({\n  nodes: sb_nodes,\n  edges: sb_edges,\n});\n\nsandboxEngine = new GraphEngine(sandboxData, { directed: false });\nsandboxView = mountGraphView(sandboxEngine, document.querySelector(\"#sandbox-graph\"), {\n  width: 760,\n  height: 460,\n});",
     "crumbs": [
-      "Recursive Calls"
+      "Graph Sandbox"
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Data Structures Sandbox",
-    "section": "",
-    "text": "Stack – stack visualisation.\nQueue – simple queue visualisation.\nList – visualisation of a 1D list with optional pointers.\nRecursive Calls – tree like visualisation of recursive calls.\nRecursive Call Stack – stack like visualisation of recursive calls. (is it useful?)\nGraph Sandbox – all kinds of graphs",
+    "objectID": "pages/graph-sandbox.html#graph-and-code-sandbox",
+    "href": "pages/graph-sandbox.html#graph-and-code-sandbox",
+    "title": "Sandbox",
+    "section": "Graph and Code Sandbox",
+    "text": "Graph and Code Sandbox\nUse Directed to draw arrows, and Weighted to store and show edge weights. You can also pass those flags yourself, for example G = Graph(directed=True, weighted=True).\n\nThe underlying graph data structure is a list of nodes and edges.\n\nclass Graph:\n    def __init__(self, directed=False, weighted=False):\n        self.directed = directed\n        self.weighted = weighted\n        self.nodes = []\n        self.edges = []\n\n    def add_node(self, node):\n        if node not in self.nodes:\n            self.nodes.append(node)\n\n    def add_edge(self, source, target, weight=1):\n        self.add_node(source)\n        self.add_node(target)\n        if self.weighted:\n            self.edges.append((source, target, weight))\n        else:\n            self.edges.append((source, target))\n\n\n\n  \n    \n    Directed\n  \n  \n    \n    Weighted\n  \n\n\n  \n    \n  \n  \n    \n  \n\n\nimport { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountGraphCodeViz, graphStarterCode } from \"./js/graph-code-viz.js\";\n\ngraphCodeEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#graph-code-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: graphStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ngraphCodeViz = mountGraphCodeViz(document.querySelector(\"#graph-code-viz\"), {\n  editor: graphCodeEditor,\n  directedInput: document.querySelector(\"#graph-code-directed\"),\n  weightedInput: document.querySelector(\"#graph-code-weighted\"),\n  width: 520,\n  height: 420,\n})",
     "crumbs": [
-      "Home"
+      "Graph Sandbox"
     ]
   },
   {
@@ -70,33 +120,173 @@
     ]
   },
   {
-    "objectID": "pages/graph-sandbox.html",
-    "href": "pages/graph-sandbox.html",
-    "title": "Sandbox",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Data Structures Sandbox",
     "section": "",
-    "text": "Use the toolbar to add nodes and edges, select a node or edge by clicking it, then update or delete the current selection. There is no python code editor only a UI.\n\n\n\n\n\n\n\n\n\n\n\nimport { GraphEngine } from \"./js/graph-engine.js\";\nimport { mountGraphView } from \"./js/graph-view.js\";\n\nsandboxData = ({\n  nodes: sb_nodes,\n  edges: sb_edges,\n});\n\nsandboxEngine = new GraphEngine(sandboxData, { directed: false });\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nsandboxView = mountGraphView(sandboxEngine, document.querySelector(\"#sandbox-graph\"), {\n  width: 760,\n  height: 460,\n});",
+    "text": "Stack – stack visualisation.\nQueue – simple queue visualisation.\nList – visualisation of a 1D list with optional pointers.\nRecursive Calls – tree like visualisation of recursive calls.\nRecursive Call Stack – stack like visualisation of recursive calls. (is it useful?)\nGraph Sandbox – all kinds of graphs\nLinked List – directed linked list with UI operations\nTree – tree with left and right children\nQuestion Formats – shorthand for interactive lecture questions",
     "crumbs": [
-      "Graph Sandbox"
+      "Home"
     ]
   },
   {
-    "objectID": "pages/queue-sandbox.html",
-    "href": "pages/queue-sandbox.html",
-    "title": "Queue",
+    "objectID": "pages/call-stack-tree-viz.html",
+    "href": "pages/call-stack-tree-viz.html",
+    "title": "Call Tree",
     "section": "",
-    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountQueueViz, queueStarterCode } from \"./js/queue-viz.js\";\n\nqueueEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#queue-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: queueStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nqueueViz = mountQueueViz(document.querySelector(\"#queue-viz\"), {\n  editor: queueEditor,\n})",
+    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountCallStackTreeViz, callTreeStarterCode } from \"./js/call-stack-tree-viz.js\";\n\ntreeEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#tree-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: callTreeStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ntreeViz = mountCallStackTreeViz(document.querySelector(\"#tree-viz\"), {\n  editor: treeEditor,\n})\n\n\n\n\n\n\n\nSample Exercise: Factorial\n\n# Given code\ndef recursive_function(n):\n    if n == 0:\n        return 1\n    return n * recursive_function(n-1)\n\nprint(recursive_function(5))\n\n\n\nSample Exercise: Fibonacci Sequence\n\n# Given code\ndef recursive_function(n):\n    if n &lt;= 1:\n        return n\n    return recursive_function(n-1) + recursive_function(n-2)\n\nprint(recursive_function(5))\n\n\n\nSample Exercise: Tribonacci (3 calls)\n\n# Given code\ndef recursive_function(n):\n    # Base cases to stop the recursion\n    if n == 0:\n        return 0\n    if n == 1 or n == 2:\n        return 1\n    \n    # Three recursive calls inside a single function\n    return recursive_function(n - 1) + recursive_function(n - 2) + recursive_function(n - 3)\n\n# Example usage:\nprint(recursive_function(6))  # Output: 13 (0, 1, 1, 2, 4, 7, 13...)\n\n\n\nSample Exercise: Greatest Common Divisor (Multiple Parameters)\n\ndef recursive_function(a, b):\n  # Base case: if b is 0, the gcd is a\n  if b == 0:\n    return a\n  # Recursive case: call gcd with b and the remainder of a / b\n  else:\n    return recursive_function(b, a % b)\n\n\n# Example usage:\nprint(recursive_function(48, 18))  # Output: 6",
     "crumbs": [
-      "Queue"
+      "Recursive Calls"
     ]
   },
   {
-    "objectID": "pages/queue-sandbox.html#sandbox",
-    "href": "pages/queue-sandbox.html#sandbox",
-    "title": "Queue",
+    "objectID": "pages/linked-list.html",
+    "href": "pages/linked-list.html",
+    "title": "Linked List",
     "section": "",
-    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountQueueViz, queueStarterCode } from \"./js/queue-viz.js\";\n\nqueueEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#queue-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: queueStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nqueueViz = mountQueueViz(document.querySelector(\"#queue-viz\"), {\n  editor: queueEditor,\n})",
+    "text": "A linked list is a data structure similar to an array. But instead of being able to jump to any specified index, to reach a certain index you need to traverse the entire linked list. At a single time you can be at a single node.\n[A] -&gt; [B] -&gt; [C] -&gt; [D]\nWe only have the starting [A], and at [A] we know the next node is [B]. To reach D, we need to traverse the entire linked list, through [B] and [C], to reach [D].",
     "crumbs": [
-      "Queue"
+      "Linked List"
+    ]
+  },
+  {
+    "objectID": "pages/linked-list.html#sandbox",
+    "href": "pages/linked-list.html#sandbox",
+    "title": "Linked List",
+    "section": "",
+    "text": "A linked list is a data structure similar to an array. But instead of being able to jump to any specified index, to reach a certain index you need to traverse the entire linked list. At a single time you can be at a single node.\n[A] -&gt; [B] -&gt; [C] -&gt; [D]\nWe only have the starting [A], and at [A] we know the next node is [B]. To reach D, we need to traverse the entire linked list, through [B] and [C], to reach [D].",
+    "crumbs": [
+      "Linked List"
+    ]
+  },
+  {
+    "objectID": "pages/linked-list.html#traversal",
+    "href": "pages/linked-list.html#traversal",
+    "title": "Linked List",
+    "section": "Traversal",
+    "text": "Traversal\nFor a simple linked list you can only go in one direction. You are at a current node, and you know the next node.\nWe can extend this to a doubly linked list by also storing the previous node. We start with the simplest implementation first.",
+    "crumbs": [
+      "Linked List"
+    ]
+  },
+  {
+    "objectID": "pages/linked-list.html#ui-sandbox",
+    "href": "pages/linked-list.html#ui-sandbox",
+    "title": "Linked List",
+    "section": "UI Sandbox",
+    "text": "UI Sandbox\nUse the toolbar to add nodes and directed next pointers. Add Node creates an orphan node. Add Edge lets you click the first node, then the next node. Each node can have only one next pointer, so adding A → C replaces an existing A → B. Several nodes may still point at the same next node. Update Edge uses the same two-click rule after you select an edge.\n\n\n\n\n\n\n\n\n\n\n\nimport { LinkedListEngine } from \"./js/linked-list-engine.js\";\nimport { mountLinkedListView } from \"./js/linked-list-view.js\";\n\nlinkedListData = ({\n  nodes: ll_nodes,\n  edges: ll_edges,\n});\n\nlinkedListEngine = new LinkedListEngine(linkedListData);\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nlinkedListView = mountLinkedListView(\n  linkedListEngine,\n  document.querySelector(\"#sandbox-linked-list\"),\n  {\n    width: 760,\n    height: 460,\n  }\n);",
+    "crumbs": [
+      "Linked List"
+    ]
+  },
+  {
+    "objectID": "pages/linked-list.html#code-sandbox",
+    "href": "pages/linked-list.html#code-sandbox",
+    "title": "Linked List",
+    "section": "Code Sandbox",
+    "text": "Code Sandbox\nhe viz follows the list starting at head. Use curr for the current node: that node is highlighted, and curr.next is highlighted as well.\n\nWe can make a simple class which will store these things together:\n\nclass Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\n\n\n  \n    \n  \n  \n    \n  \n\n\nimport { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountLinkedListCodeViz, linkedListStarterCode } from \"./js/linked-list-code-viz.js\";\n\nlinkedListCodeEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#linked-list-code-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: linkedListStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nlinkedListCodeViz = mountLinkedListCodeViz(\n  document.querySelector(\"#linked-list-code-viz\"),\n  {\n    editor: linkedListCodeEditor,\n    width: 520,\n    height: 420,\n  }\n)",
+    "crumbs": [
+      "Linked List"
+    ]
+  },
+  {
+    "objectID": "pages/question-formats.html",
+    "href": "pages/question-formats.html",
+    "title": "Question format Sheet",
+    "section": "",
+    "text": "Which of the following is immutable?\n\nList\nTuple\nDictionary\nSet\n\nAnswer: B\nCorrect Answer: A tuple is immutable because it cannot be changed after definition\nIncorrect Answer: Immutable means it cannot be changed. Try again.\nTags: python, immutability",
+    "crumbs": [
+      "Question Formats"
+    ]
+  },
+  {
+    "objectID": "pages/question-formats.html#mcq-single-correct-answer",
+    "href": "pages/question-formats.html#mcq-single-correct-answer",
+    "title": "Question format Sheet",
+    "section": "",
+    "text": "Which of the following is immutable?\n\nList\nTuple\nDictionary\nSet\n\nAnswer: B\nCorrect Answer: A tuple is immutable because it cannot be changed after definition\nIncorrect Answer: Immutable means it cannot be changed. Try again.\nTags: python, immutability",
+    "crumbs": [
+      "Question Formats"
+    ]
+  },
+  {
+    "objectID": "pages/question-formats.html#mcq-multiple-correct-answers",
+    "href": "pages/question-formats.html#mcq-multiple-correct-answers",
+    "title": "Question format Sheet",
+    "section": "MCQ: multiple correct answers",
+    "text": "MCQ: multiple correct answers\n\nWhich of the following are mutable?\n\nList\nTuple\nDictionary\nSet\n\nAnswer: A, C, D",
+    "crumbs": [
+      "Question Formats"
+    ]
+  },
+  {
+    "objectID": "pages/question-formats.html#match-the-following",
+    "href": "pages/question-formats.html#match-the-following",
+    "title": "Question format Sheet",
+    "section": "Match the following",
+    "text": "Match the following\nAutomatic shuffle.\n\nMatch each structure with its typical use.\n\nStack | Undo operation\nQueue | Task scheduling\nHeap | Priority retrieval\nHash table | Fast lookup\n\nTags: stack, queue, heap, hash table",
+    "crumbs": [
+      "Question Formats"
+    ]
+  },
+  {
+    "objectID": "pages/question-formats.html#true-or-false",
+    "href": "pages/question-formats.html#true-or-false",
+    "title": "Question format Sheet",
+    "section": "True or false",
+    "text": "True or false\n\nA binary search tree is always balanced.\nAnswer: False",
+    "crumbs": [
+      "Question Formats"
+    ]
+  },
+  {
+    "objectID": "pages/question-formats.html#drag-and-drop-arrange",
+    "href": "pages/question-formats.html#drag-and-drop-arrange",
+    "title": "Question format Sheet",
+    "section": "Drag and drop arrange",
+    "text": "Drag and drop arrange\nAutomatic shuffle.\n\nArrange the steps of merge sort.\n\nDivide the array into halves\nRecursively sort each half\nMerge the sorted subarrays\n[fixed] Return the sorted array",
+    "crumbs": [
+      "Question Formats"
+    ]
+  },
+  {
+    "objectID": "pages/question-formats.html#short-answer",
+    "href": "pages/question-formats.html#short-answer",
+    "title": "Question format Sheet",
+    "section": "Short Answer",
+    "text": "Short Answer\n\nWhat is the time complexity of pop from a stack?\nAnswer: O(1)",
+    "crumbs": [
+      "Question Formats"
+    ]
+  },
+  {
+    "objectID": "pages/question-formats.html#highlights",
+    "href": "pages/question-formats.html#highlights",
+    "title": "Question format Sheet",
+    "section": "Highlights",
+    "text": "Highlights\n\nExercise\n\nYou are given a list of numbers. Find the second largest number in the list. Write a function to do this.\nInput constraints: 1 &lt;= n &lt;= 10^5\nOutput constraints: 1 &lt;= second largest number &lt;= 10^9\nTags: lists, complexity\n\nExpected time complexity: O(n)\n\n\n\n\nInfo block\n\nA stack is last-in, first-out. The most recently pushed item is the next one popped.\n\n\n\nWarning block\n\nCalling pop on an empty stack is an error. Check that the stack is non-empty first.\n\n\n\nDefinition block\n\nA queue is a first-in, first-out sequence. Enqueue adds at the back; dequeue removes from the front.\n\n\n\nHint block\n\nThink about which end of the structure is updated.\n\nA stack push and pop both happen at the top.",
+    "crumbs": [
+      "Question Formats"
+    ]
+  },
+  {
+    "objectID": "pages/stack-sandbox.html",
+    "href": "pages/stack-sandbox.html",
+    "title": "Stack",
+    "section": "",
+    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountStackViz, stackStarterCode } from \"./js/stack-viz.js\";\n\nstackEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#stack-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: stackStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nstackViz = mountStackViz(document.querySelector(\"#stack-viz\"), {\n  editor: stackEditor,\n})",
+    "crumbs": [
+      "Stack"
+    ]
+  },
+  {
+    "objectID": "pages/stack-sandbox.html#sandbox",
+    "href": "pages/stack-sandbox.html#sandbox",
+    "title": "Stack",
+    "section": "",
+    "text": "import { PythonEditorInput } from \"./js/utils/python-editor-input.js\";\nimport { mountStackViz, stackStarterCode } from \"./js/stack-viz.js\";\n\nstackEditor = PythonEditorInput.mountPlayable(\n  document.querySelector(\"#stack-editor\"),\n  {\n    heading: \"Python\",\n    defaultCode: stackStarterCode,\n  }\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nstackViz = mountStackViz(document.querySelector(\"#stack-viz\"), {\n  editor: stackEditor,\n})",
+    "crumbs": [
+      "Stack"
     ]
   }
 ]

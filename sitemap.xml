@@ -1,31 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/stack-sandbox.html</loc>
-    <lastmod>2026-11-25T03:11:07.586Z</lastmod>
-  </url>
-  <url>
-    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/list-matrix-sandbox.html</loc>
-    <lastmod>2026-11-25T03:11:07.586Z</lastmod>
-  </url>
-  <url>
-    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/call-stack-tree-viz.html</loc>
-    <lastmod>2026-11-25T03:11:07.582Z</lastmod>
-  </url>
-  <url>
-    <loc>https://dsa-explain.github.io/sandboxes-demo/index.html</loc>
-    <lastmod>2026-11-25T03:11:07.582Z</lastmod>
-  </url>
-  <url>
-    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/call-stack-sandbox.html</loc>
-    <lastmod>2026-11-25T03:11:07.582Z</lastmod>
-  </url>
-  <url>
-    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/graph-sandbox.html</loc>
-    <lastmod>2026-11-25T03:11:07.582Z</lastmod>
+    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/tree-sandbox.html</loc>
+    <lastmod>2026-12-21T18:56:30.345Z</lastmod>
   </url>
   <url>
     <loc>https://dsa-explain.github.io/sandboxes-demo/pages/queue-sandbox.html</loc>
-    <lastmod>2026-11-25T03:11:07.586Z</lastmod>
+    <lastmod>2026-12-21T18:56:30.345Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/list-matrix-sandbox.html</loc>
+    <lastmod>2026-12-21T18:56:30.345Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/graph-sandbox.html</loc>
+    <lastmod>2026-12-21T18:56:30.341Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/call-stack-sandbox.html</loc>
+    <lastmod>2026-12-21T18:56:30.341Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dsa-explain.github.io/sandboxes-demo/index.html</loc>
+    <lastmod>2026-12-21T18:56:30.341Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/call-stack-tree-viz.html</loc>
+    <lastmod>2026-12-21T18:56:30.341Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/linked-list.html</loc>
+    <lastmod>2026-12-21T18:56:30.345Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/question-formats.html</loc>
+    <lastmod>2026-12-21T18:56:30.345Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dsa-explain.github.io/sandboxes-demo/pages/stack-sandbox.html</loc>
+    <lastmod>2026-12-21T18:56:30.345Z</lastmod>
   </url>
 </urlset>
