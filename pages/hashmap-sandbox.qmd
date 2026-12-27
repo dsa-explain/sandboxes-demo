@@ -1,0 +1,101 @@
+---
+title: "Hash Map"
+subtitle: "See how keys and values pair up in a Python dictionary"
+---
+
+A **hash map** (called a **dictionary** in Python) pairs each unique key with a value. For example, `pets["cat"]` gives you the number of cats.
+
+- **Advantage over a list** — Looking up a value by name is usually faster than searching a list for a matching entry.
+- **Trade-off** — Dictionaries generally use more memory. Lists make it easier to work by position or take slices.
+
+Use **Step** to follow the dictionary named `pets`. Select **Reset** beside Step to edit the code.
+
+```{=html}
+<div class="panel-grid panel-grid--stack">
+  <div class="panel">
+    <div id="hashmap-editor"></div>
+  </div>
+  <div class="panel">
+    <div id="hashmap-viz"></div>
+  </div>
+</div>
+```
+
+```{ojs}
+//| echo: false
+import { PythonEditorInput } from "./js/utils/python-editor-input.js";
+import { mountHashMapViz, hashmapStarterCode } from "./js/hashmap-viz.js";
+
+hashmapEditor = PythonEditorInput.mountPlayable(
+  document.querySelector("#hashmap-editor"),
+  {
+    heading: "Python",
+    defaultCode: hashmapStarterCode,
+  }
+)
+```
+
+```{ojs}
+//| echo: false
+hashmapViz = mountHashMapViz(document.querySelector("#hashmap-viz"), {
+  editor: hashmapEditor,
+})
+```
+
+## Example: Favourite foods
+
+Each person's name is a **key** and their favourite food is the **value**. Both are strings.
+
+```python
+favourite_foods = {
+    "Maya": "pizza",
+    "Leo": "tacos",
+    "Aisha": "sushi",
+}
+
+print(favourite_foods["Leo"])  # tacos
+```
+
+## Worked Example: Two Sum
+
+Given a list of integers and a target, return the **indices of two different positions** whose numbers add up to the target. Either order is fine. Return `None` if no pair works.
+
+For example, with `nums = [3, 2, 4]` and `target = 6`, return `[1, 2]` because `nums[1] + nums[2]` is `2 + 4`. You can't use the single `3` twice.
+
+### A solution with two loops
+
+For each number, the inner loop checks every number to its right. Starting at `i + 1` keeps us from using the same position twice or checking a pair in both orders.
+
+```python
+def two_sum(nums, target):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return [i, j]
+    return None
+```
+
+**Why is this slow?** If no pair works, the loops check every possible pair. A list of 100 numbers takes 4,950 checks. Double the list to 200 numbers and it takes 19,900 checks, about four times as many. This is **quadratic time**, written $O(n^2)$, where $n$ is the list length.
+
+### Try it with a dictionary
+
+Complete `two_sum` using one loop. Aim for $O(n)$ average time. Select **Run tests** to check your answer on five examples, including repeated numbers and a missing pair.
+
+<details>
+<summary>Hint</summary>
+
+If the target is 6 and the current number is 4, have you already seen a 2? Use each previous number as a key and its index as the value. Check for the number you need **before** storing the current number.
+
+</details>
+
+```{=html}
+<div class="panel">
+  <div id="two-sum-editor"></div>
+</div>
+```
+
+```{ojs}
+//| echo: false
+import { mountTwoSum } from "./js/two-sum.js";
+twoSumEditor = mountTwoSum(document.querySelector("#two-sum-editor"), PythonEditorInput)
+```
