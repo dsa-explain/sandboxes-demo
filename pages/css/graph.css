@@ -278,6 +278,22 @@
   pointer-events: none;
 }
 
+.ll-curr-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  fill: var(--coral);
+  pointer-events: none;
+}
+
+.tv-root .gv-node {
+  cursor: pointer;
+}
+
+.tv-root .gv-node:active {
+  cursor: pointer;
+}
+
 /* ---------- static graph (inline, transparent) ---------- */
 
 .gv-root.gv-static {
@@ -435,5 +451,120 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- graph code sandbox ---------- */
+
+.gcv-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  align-items: center;
+  margin: 0.85rem 0 0.35rem;
+}
+
+.gcv-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.gcv-options input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--coral);
+}
+
+.panel-grid.panel-grid--graph-code {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.panel-grid--graph-code > .panel {
+  min-width: 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-grid--graph-code > .panel > .gcv-root,
+.panel-grid--graph-code > .panel > .dr-editor-root {
+  flex: 1;
+}
+
+.panel-grid--graph-code .dr-cm-host {
+  min-height: 280px;
+}
+
+.panel-grid--graph-code .dr-cm-host .cm-editor {
+  height: 320px;
+  max-height: 460px;
+}
+
+.gcv-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: #fff;
+  min-height: 100%;
+}
+
+.gcv-heading {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-on-paper, #6a6986);
+  font-weight: 700;
+}
+
+.gcv-narration {
+  flex-shrink: 0;
+  min-height: 2.8em;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid #ffe9c3;
+  background: #fffdf9;
+  color: #19162b;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.gcv-canvas {
+  flex: 1;
+  min-height: 280px;
+}
+
+.gcv-canvas.gv-root {
+  overflow: hidden;
+}
+
+.gcv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.gcv-step-label {
+  margin-left: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted, #6a6986);
+}
+
+@media (max-width: 860px) {
+  .panel-grid.panel-grid--graph-code {
+    grid-template-columns: 1fr;
   }
 }

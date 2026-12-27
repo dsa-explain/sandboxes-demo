@@ -45,3 +45,83 @@ sandboxView = mountGraphView(sandboxEngine, document.querySelector("#sandbox-gra
   height: 460,
 });
 ```
+
+## Graph and Code Sandbox
+
+Use **Directed** to draw arrows, and **Weighted** to store and show edge
+weights. You can also pass those flags yourself, for example
+`G = Graph(directed=True, weighted=True)`.
+
+:::: {.qf-hint}
+The underlying graph data structure is a list of nodes and edges.
+
+::: {.qf-hidden}
+```python
+class Graph:
+    def __init__(self, directed=False, weighted=False):
+        self.directed = directed
+        self.weighted = weighted
+        self.nodes = []
+        self.edges = []
+
+    def add_node(self, node):
+        if node not in self.nodes:
+            self.nodes.append(node)
+
+    def add_edge(self, source, target, weight=1):
+        self.add_node(source)
+        self.add_node(target)
+        if self.weighted:
+            self.edges.append((source, target, weight))
+        else:
+            self.edges.append((source, target))
+```
+:::
+::::
+
+
+```{=html}
+<div class="gcv-options">
+  <label>
+    <input type="checkbox" id="graph-code-directed">
+    Directed
+  </label>
+  <label>
+    <input type="checkbox" id="graph-code-weighted" checked>
+    Weighted
+  </label>
+</div>
+<div class="panel-grid panel-grid--graph-code">
+  <div class="panel">
+    <div id="graph-code-editor"></div>
+  </div>
+  <div class="panel">
+    <div id="graph-code-viz"></div>
+  </div>
+</div>
+```
+
+```{ojs}
+//| echo: false
+import { PythonEditorInput } from "./js/utils/python-editor-input.js";
+import { mountGraphCodeViz, graphStarterCode } from "./js/graph-code-viz.js";
+
+graphCodeEditor = PythonEditorInput.mountPlayable(
+  document.querySelector("#graph-code-editor"),
+  {
+    heading: "Python",
+    defaultCode: graphStarterCode,
+  }
+)
+```
+
+```{ojs}
+//| echo: false
+graphCodeViz = mountGraphCodeViz(document.querySelector("#graph-code-viz"), {
+  editor: graphCodeEditor,
+  directedInput: document.querySelector("#graph-code-directed"),
+  weightedInput: document.querySelector("#graph-code-weighted"),
+  width: 520,
+  height: 420,
+})
+```

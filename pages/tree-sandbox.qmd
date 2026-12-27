@@ -1,0 +1,140 @@
+---
+title: "Tree"
+subtitle: "Lower level implementation of a tree"
+---
+
+## Sandbox
+
+A tree is a data structure where each node can have a left child and a right
+child. You start at the root. To reach a node, you follow left and right
+pointers from the root.
+
+```
+      [A]
+     /   \
+  [B]     [C]
+  /
+[D]
+```
+
+We only have the starting [A], and at [A] we know the left child is [B] and
+the right child is [C]. To reach D, we go from [A] to [B], then from [B] to
+its left child [D].
+
+## Traversal
+
+At a current node you know the left child and the right child. Either child
+can be `None`. From the root you can walk down the tree by moving to the left
+or the right.
+
+## UI Sandbox
+
+Use the toolbar to add nodes and left or right child pointers. Add Node
+creates an orphan node. Add Left lets you click the parent, then the left
+child. Add Right does the same for the right child. Each node can have only
+one left child and one right child, so adding a new left child replaces the
+old one. A node can have only one parent. Update Edge uses the same two-click
+rule after you select an edge.
+
+```{python}
+#| echo: false
+initial_nodes = [
+    {"id": "A", "label": "A"},
+    {"id": "B", "label": "B"},
+    {"id": "C", "label": "C"},
+    {"id": "D", "label": "D"},
+]
+initial_edges = [
+    {"id": "e0", "source": "A", "target": "B", "side": "left", "label": "L"},
+    {"id": "e1", "source": "A", "target": "C", "side": "right", "label": "R"},
+    {"id": "e2", "source": "B", "target": "D", "side": "left", "label": "L"},
+]
+
+ojs_define(tr_nodes = initial_nodes, tr_edges = initial_edges)
+```
+
+::: {.panel}
+<div id="sandbox-tree"></div>
+:::
+
+```{ojs}
+//| echo: false
+import { TreeEngine } from "./js/tree-engine.js";
+import { mountTreeView } from "./js/tree-view.js";
+
+treeData = ({
+  nodes: tr_nodes,
+  edges: tr_edges,
+});
+
+treeEngine = new TreeEngine(treeData);
+```
+
+```{ojs}
+//| echo: false
+treeView = mountTreeView(
+  treeEngine,
+  document.querySelector("#sandbox-tree"),
+  {
+    width: 760,
+    height: 460,
+  }
+);
+```
+
+## Code Sandbox
+
+The viz follows the tree starting at `root`. Use `curr` for the current node:
+that node is highlighted, and `curr.left` and `curr.right` are highlighted as
+well.
+
+::::: {.qf-hint}
+We can make a simple class which will store these things together:
+
+:::: {.qf-hidden}
+```python
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+```
+::::
+:::::
+
+```{=html}
+<div class="panel-grid panel-grid--graph-code">
+  <div class="panel">
+    <div id="tree-code-editor"></div>
+  </div>
+  <div class="panel">
+    <div id="tree-code-viz"></div>
+  </div>
+</div>
+```
+
+```{ojs}
+//| echo: false
+import { PythonEditorInput } from "./js/utils/python-editor-input.js";
+import { mountTreeCodeViz, treeStarterCode } from "./js/tree-code-viz.js";
+
+treeCodeEditor = PythonEditorInput.mountPlayable(
+  document.querySelector("#tree-code-editor"),
+  {
+    heading: "Python",
+    defaultCode: treeStarterCode,
+  }
+)
+```
+
+```{ojs}
+//| echo: false
+treeCodeViz = mountTreeCodeViz(
+  document.querySelector("#tree-code-viz"),
+  {
+    editor: treeCodeEditor,
+    width: 520,
+    height: 420,
+  }
+)
+```

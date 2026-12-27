@@ -1,0 +1,126 @@
+---
+title: "Question format Sheet"
+subtitle: "Master shorthand for inline questions"
+---
+
+## MCQ: single correct answer
+
+::: {.qf-mcq}
+Which of the following is immutable?
+
+- List
+- Tuple
+- Dictionary
+- Set
+
+Answer: B
+
+Correct Answer: A tuple is immutable because it cannot be changed after definition
+
+Incorrect Answer: Immutable means it cannot be changed. Try again.
+
+Tags: python, immutability
+:::
+
+## MCQ: multiple correct answers
+
+::: {.qf-mcq-multi}
+Which of the following are mutable?
+
+- List
+- Tuple
+- Dictionary
+- Set
+
+Answer: A, C, D
+:::
+
+## Match the following
+
+Automatic shuffle.
+
+::: {.qf-match}
+Match each structure with its typical use.
+
+- Stack | Undo operation
+- Queue | Task scheduling
+- Heap | Priority retrieval
+- Hash table | Fast lookup
+
+Tags: stack, queue, heap, hash table
+:::
+
+## True or false
+
+::: {.qf-tf}
+A binary search tree is always balanced.
+
+Answer: False
+:::
+
+## Drag and drop arrange
+
+Automatic shuffle. 
+
+::: {.qf-order}
+Arrange the steps of merge sort.
+
+- Divide the array into halves
+- Recursively sort each half
+- Merge the sorted subarrays
+- [fixed] Return the sorted array
+:::
+
+## Short Answer
+
+::: {.qf-reveal}
+What is the time complexity of pop from a stack?
+
+Answer: O(1)
+:::
+
+## Highlights
+
+### Exercise
+
+:::: {.qf-exercise}
+You are given a list of numbers. Find the second largest number in the list. Write a function to do this.
+
+Input constraints: `1 <= n <= 10^5`
+
+Output constraints: `1 <= second largest number <= 10^9`
+
+Tags: lists, complexity
+
+::: {.qf-hidden}
+Expected time complexity: `O(n)`
+:::
+::::
+
+### Info block
+
+::: {.qf-info}
+A stack is last-in, first-out. The most recently pushed item is the next one popped.
+:::
+
+### Warning block
+
+::: {.qf-warning}
+Calling `pop` on an empty stack is an error. Check that the stack is non-empty first.
+:::
+
+### Definition block
+
+::: {.qf-definition}
+A **queue** is a first-in, first-out sequence. Enqueue adds at the back; dequeue removes from the front.
+:::
+
+### Hint block
+
+:::: {.qf-hint}
+Think about which end of the structure is updated.
+
+::: {.qf-hidden}
+A stack push and pop both happen at the top.
+:::
+::::

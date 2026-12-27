@@ -9,10 +9,11 @@
 export class GraphEngine {
   /**
    * @param {{nodes: Array, edges: Array}} initialData
-   * @param {{directed?: boolean}} options
+   * @param {{directed?: boolean, showWeights?: boolean}} options
    */
   constructor(initialData = { nodes: [], edges: [] }, options = {}) {
     this.directed = !!options.directed;
+    this.showWeights = !!options.showWeights;
     this.nodes = new Map();
     this.edges = new Map();
     this.selection = null; // { type: 'node' | 'edge', id }
@@ -87,6 +88,7 @@ export class GraphEngine {
       edges: [...this.edges.values()],
       selection: this.selection,
       directed: this.directed,
+      showWeights: this.showWeights,
       viz: {
         visited: new Set(this.viz.visited),
         frontier: new Set(this.viz.frontier),
@@ -222,6 +224,24 @@ export class GraphEngine {
     this.viz.currentNeighbor = null;
     this.viz.activeEdges = new Set();
     this.viz.nodeColors = new Map();
+    this._notify();
+  }
+
+  /**
+   * Replace every node and edge in one notify. Used by the code sandbox
+   * so a Graph snapshot can be drawn without remounting the view.
+   * @param {{nodes?: Array, edges?: Array, directed?: boolean, showWeights?: boolean}} data
+   */
+  replace(data = {}) {
+    if (data.directed !== undefined) this.directed = !!data.directed;
+    if (data.showWeights !== undefined) this.showWeights = !!data.showWeights;
+    this.nodes = new Map();
+    this.edges = new Map();
+    this.selection = null;
+    this._nodeSeq = 0;
+    this._edgeSeq = 0;
+    (data.nodes || []).forEach((n) => this._insertNode(n));
+    (data.edges || []).forEach((e) => this._insertEdge(e));
     this._notify();
   }
 
